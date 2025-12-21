@@ -1,59 +1,145 @@
-libev is a high-performance event loop/event model with lots of features.
-(see benchmark at http://libev.schmorp.de/bench.html)
+# 🧾 Billing System
 
+A **Ruby on Rails billing application** designed for small retail businesses to generate invoices, calculate taxes, and manage cash balance using denomination logic.
 
-ABOUT
+---
 
-   Homepage: http://software.schmorp.de/pkg/libev
-   Mailinglist: libev@lists.schmorp.de
-                http://lists.schmorp.de/cgi-bin/mailman/listinfo/libev
-   Library Documentation: http://pod.tst.eu/http://cvs.schmorp.de/libev/ev.pod
+## ✨ Features
 
-   Libev is modelled (very losely) after libevent and the Event perl
-   module, but is faster, scales better and is more correct, and also more
-   featureful. And also smaller. Yay.
+- **Customer Billing**
 
-   Some of the specialties of libev not commonly found elsewhere are:
-   
-   - extensive and detailed, readable documentation (not doxygen garbage).
-   - fully supports fork, can detect fork in various ways and automatically
-     re-arms kernel mechanisms that do not support fork.
-   - highly optimised select, poll, linux epoll, linux aio, bsd kqueue
-     and solaris event ports backends.
-   - filesystem object (path) watching (with optional linux inotify support).
-   - wallclock-based times (using absolute time, cron-like).
-   - relative timers/timeouts (handle time jumps).
-   - fast intra-thread communication between multiple
-     event loops (with optional fast linux eventfd backend).
-   - extremely easy to embed (fully documented, no dependencies,
-     autoconf supported but optional).
-   - very small codebase, no bloated library, simple code.
-   - fully extensible by being able to plug into the event loop,
-     integrate other event loops, integrate other event loop users.
-   - very little memory use (small watchers, small event loop data).
-   - optional C++ interface allowing method and function callbacks
-     at no extra memory or runtime overhead.
-   - optional Perl interface with similar characteristics (capable
-     of running Glib/Gtk2 on libev).
-   - support for other languages (multiple C++ interfaces, D, Ruby,
-     Python) available from third-parties.
+  - Enter customer email
+  - Generate a clean, printable bill
 
-   Examples of programs that embed libev: the EV perl module, node.js,
-   auditd, rxvt-unicode, gvpe (GNU Virtual Private Ethernet), the
-   Deliantra MMORPG server (http://www.deliantra.net/), Rubinius (a
-   next-generation Ruby VM), the Ebb web server, the Rev event toolkit.
+- **Dynamic Item Addition**
 
+  - Add multiple products dynamically
+  - Select product ID and quantity
+  - Automatically calculates purchase price
 
-CONTRIBUTORS
+- **Tax Calculation**
 
-   libev was written and designed by Marc Lehmann and Emanuele Giaquinta.
+  - Tax percentage applied per item
+  - Displays:
+    - Tax payable per item
+    - Total tax amount
+    - Net bill amount
 
-   The following people sent in patches or made other noteworthy
-   contributions to the design (for minor patches, see the Changes
-   file. If I forgot to include you, please shout at me, it was an
-   accident):
+- **Cash Denomination Management**
 
-   W.C.A. Wijngaards
-   Christopher Layne
-   Chris Brody
+  - Enter cash provided by customer using denominations:
+    - 500, 50, 20, 10, 5, 2, 1
+  - Calculates total cash received automatically
 
+- **Smart Balance Logic**
+
+  - Calculates balance payable to the customer
+  - Suggests exact denominations to return
+
+- **Clean & Professional UI**
+  - Simple and user-friendly layout
+  - No currency symbols (universal usage)
+  - Printable bill format
+
+---
+
+## 📸 Screenshots
+
+### Billing Form
+
+Shows item selection, quantity input, and cash denomination entry.
+
+### Generated Bill
+
+Displays item-wise tax details, total payable amount, and balance denomination.
+
+> Screenshots are available in the repository.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Ruby **3.x**
+- Rails **7.x**
+- SQLite3 (default database)
+
+---
+
+## 🔧 Installation
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/Rajeshkanna-k/BillingSystem.git
+cd BillingSystem
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+bundle install
+```
+
+### 3️⃣ Setup the database
+
+```bash
+rails db:create
+rails db:migrate
+rails db:seed
+```
+
+### 4️⃣ Start the server
+
+```bash
+rails server
+```
+
+### 5️⃣ Open in browser
+
+```
+http://localhost:3000
+```
+
+---
+
+## 🛠 Project Structure
+
+```text
+app/
+├── controllers/
+│   └── bills_controller.rb   # Tax calculation, totals, and balance logic
+├── views/
+│   └── bills/
+│       ├── new.html.erb      # Billing input form
+│       └── show.html.erb     # Final bill / receipt view
+```
+
+---
+
+## 🧠 Core Logic Highlights
+
+- Item-wise tax calculation
+- Total tax aggregation
+- Net payable amount rounding
+- Cash denomination breakdown for balance return
+
+---
+
+## 📌 Future Enhancements
+
+- PDF invoice download
+- Product management (CRUD)
+- Authentication (Admin / Cashier)
+- GST split (CGST / SGST)
+- Configurable denomination settings
+
+---
+
+## 👨‍💻 Author
+
+**Rajeshkanna K**  
+Ruby on Rails | Full-Stack Developer
+
+GitHub: https://github.com/Rajeshkanna-k
