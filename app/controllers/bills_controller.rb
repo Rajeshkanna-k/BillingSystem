@@ -7,7 +7,6 @@ class BillsController < ApplicationController
   def create
     @customer_email = params[:customer_email]
     
-    # FIX: Convert params to a hash before calling sum
     customer_cash_params = params[:customer_denoms].to_unsafe_h
     @paid_amount = customer_cash_params.sum { |denom, count| denom.to_i * count.to_i }
     
@@ -46,7 +45,6 @@ class BillsController < ApplicationController
     @rounded_net_price = @net_price.floor
     @balance_due = @paid_amount - @rounded_net_price
 
-    # Shopkeeper's return denominations
     @balance_denominations = calculate_denominations(@balance_due)
     
     render :show 

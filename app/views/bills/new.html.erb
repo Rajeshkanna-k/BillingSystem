@@ -59,20 +59,17 @@
 </div>
 
 <script>
-  // Function to add new product rows
   document.getElementById('add-new-btn').addEventListener('click', () => {
     const section = document.getElementById('bill-section');
     const firstRow = document.querySelector('.product-row');
     const newRow = firstRow.cloneNode(true);
     
-    // Reset values in the new row
     newRow.querySelector('input').value = '';
     newRow.querySelector('select').selectedIndex = 0;
     
     section.appendChild(newRow);
   });
 
-  // Function to calculate denominations and show total without dollar symbol
   const denomInputs = document.querySelectorAll('.denom-input');
   const display = document.getElementById('total-received-display');
   const hiddenInput = document.getElementById('hidden_paid_amount');
@@ -83,7 +80,6 @@
       denomInputs.forEach(i => {
         total += (parseInt(i.value) || 0) * parseInt(i.dataset.value);
       });
-      // display the number only
       display.innerText = total.toFixed(2);
       hiddenInput.value = total;
     });

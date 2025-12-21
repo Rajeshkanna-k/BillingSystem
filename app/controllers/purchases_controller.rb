@@ -6,7 +6,6 @@ class PurchasesController < ApplicationController
   end
 
   def show
-    # Show items for one specific purchase
     @purchase = Purchase.find(params[:id])
   end
 end
