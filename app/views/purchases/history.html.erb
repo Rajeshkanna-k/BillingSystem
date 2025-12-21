@@ -1,0 +1,23 @@
+<h2>Purchase History</h2>
+<%= form_with url: history_purchases_path, method: :get, local: true do |f| %>
+  <%= f.label :email, "Search by Customer Email:" %>
+  <%= f.email_field :email, value: params[:email] %>
+  <%= f.submit "Search" %>
+<% end %>
+
+<% if @purchases.present? %>
+  <table border="1" style="margin-top: 20px; width: 100%;">
+    <tr>
+      <th>Date</th>
+      <th>Net Price</th>
+      <th>Details</th>
+    </tr>
+    <% @purchases.each do |p| %>
+      <tr>
+        <td><%= p.created_at.strftime("%B %d, %Y") %></td>
+        <td><%= p.net_price %></td>
+        <td><%= link_to "View Bill", purchase_path(p) %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>

@@ -1,0 +1,81 @@
+<div style="width: 950px; margin: 20px auto; border: 1px solid #000; padding: 40px; font-family: Arial, sans-serif;">
+  <h1 style="text-align: center; font-weight: normal; margin-bottom: 50px;">Billing Page</h1>
+
+  <div style="margin-bottom: 30px; font-size: 14px;">
+    <span style="font-weight: bold; width: 120px; display: inline-block;">Customer Email:</span>
+    <span><%= @customer_email %></span>
+  </div>
+
+  <div style="display: flex; margin-bottom: 30px;">
+    <div style="font-weight: bold; width: 120px; font-size: 14px;">Bill section</div>
+    <div style="flex-grow: 1;">
+      <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 12px;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #000; padding: 10px;">Product ID</th>
+            <th style="border: 1px solid #000; padding: 10px;">Unit Price</th>
+            <th style="border: 1px solid #000; padding: 10px;">Quantity</th>
+            <th style="border: 1px solid #000; padding: 10px;">Purchase Price</th>
+            <th style="border: 1px solid #000; padding: 10px;">Tax % for item</th>
+            <th style="border: 1px solid #000; padding: 10px;">Tax payable for item</th>
+            <th style="border: 1px solid #000; padding: 10px;">Total price of the item</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @items_details.each do |item| %>
+            <tr>
+              <td style="border: 1px solid #000; padding: 8px;"><%= item[:id] %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= number_with_precision(item[:unit_price], precision: 2) %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= item[:qty] %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= number_with_precision(item[:purchase_price], precision: 2) %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= item[:tax_percentage] %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= number_with_precision(item[:tax_payable], precision: 2) %></td>
+              <td style="border: 1px solid #000; padding: 8px;"><%= number_with_precision(item[:total], precision: 2) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="text-align: right; line-height: 2.2; font-size: 14px; margin-bottom: 40px;">
+    <div style="display: flex; justify-content: flex-end;">
+      <span style="width: 400px; padding-right: 20px;">Total price without tax:</span>
+      <span style="width: 100px; font-weight: bold; text-align: right;"><%= number_with_precision(@total_without_tax, precision: 2) %></span>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+      <span style="width: 400px; padding-right: 20px;">Total tax payable:</span>
+      <span style="width: 100px; font-weight: bold; text-align: right;"><%= number_with_precision(@total_tax_payable, precision: 2) %></span>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+      <span style="width: 400px; padding-right: 20px;">Net price of the purchased item:</span>
+      <span style="width: 100px; font-weight: bold; text-align: right;"><%= number_with_precision(@net_price, precision: 2) %></span>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+      <span style="width: 400px; padding-right: 20px;">Rounded down value of the purchased items net price:</span>
+      <span style="width: 100px; font-weight: bold; text-align: right;"><%= number_with_precision(@rounded_net_price, precision: 2) %></span>
+    </div>
+    <div style="display: flex; justify-content: flex-end;">
+      <span style="width: 400px; padding-right: 20px;">Balance payable to the customer:</span>
+      <span style="width: 100px; font-weight: bold; text-align: right;"><%= number_with_precision(@balance_due, precision: 2) %></span>
+    </div>
+  </div>
+
+  <hr style="border: 0; border-top: 2px solid #000; margin-bottom: 30px;">
+
+  <div style="display: flex; justify-content: flex-end;">
+    <div style="width: 200px;">
+      <h3 style="font-size: 14px; margin-bottom: 15px;">Balance Denomination:</h3>
+      <% @balance_denominations.each do |denom, count| %>
+        <div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px;">
+          <span style="font-weight: bold;"><%= denom %>:</span>
+          <span><%= count %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div style="margin-top: 50px;">
+    <%= link_to "Create New Bill", root_path, style: "text-decoration: none; border: 1px solid #333; padding: 10px 20px; color: #333; font-size: 14px;" %>
+  </div>
+</div>

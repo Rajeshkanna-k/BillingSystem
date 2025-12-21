@@ -1,0 +1,20 @@
+current directory: /Users/adlai-003/Documents/Project/BillingSystem/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+/Users/adlai-003/.rbenv/versions/3.2.0/bin/ruby -I /Users/adlai-003/.rbenv/versions/3.2.0/lib/ruby/3.2.0 extconf.rb
+creating Makefile
+
+current directory: /Users/adlai-003/Documents/Project/BillingSystem/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251221-46689-spys79 sitelibdir\=./.gem.20251221-46689-spys79 clean
+
+current directory: /Users/adlai-003/Documents/Project/BillingSystem/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251221-46689-spys79 sitelibdir\=./.gem.20251221-46689-spys79
+compiling cparse.c
+linking shared-object racc/cparse.bundle
+ld: warning: -multiply_defined is obsolete
+ld: warning: ignoring duplicate libraries: '-lruby.3.2'
+
+current directory: /Users/adlai-003/Documents/Project/BillingSystem/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251221-46689-spys79 sitelibdir\=./.gem.20251221-46689-spys79 install
+/usr/local/bin/ginstall -c -m 0755 cparse.bundle ./.gem.20251221-46689-spys79/racc
+
+current directory: /Users/adlai-003/Documents/Project/BillingSystem/vendor/bundle/ruby/3.2.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20251221-46689-spys79 sitelibdir\=./.gem.20251221-46689-spys79 clean

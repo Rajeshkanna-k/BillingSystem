@@ -1,0 +1,91 @@
+<div style="width: 700px; margin: 20px auto; border: 1px solid #ddd; padding: 30px; font-family: sans-serif; border-radius: 8px; background-color: #fff;">
+  <h2 style="text-align: center; color: #333;">Billing Page</h2>
+
+  <%= form_with url: bills_path, local: true, data: { turbo: false } do |f| %>
+    
+    <div style="margin-bottom: 25px;">
+      <label style="font-weight: bold; display: block; margin-bottom: 5px;">Customer Email:</label>
+      <%= f.email_field :customer_email, required: true, placeholder: "email@example.com",
+          style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" %>
+    </div>
+
+    <div id="bill-section" style="background: #f8f9fa; padding: 20px; border: 1px solid #eee; border-radius: 4px; margin-bottom: 25px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <strong style="font-size: 1.1em;">Items</strong>
+        <button type="button" id="add-new-btn" style="background: #007bff; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">+ Add Item</button>
+      </div>
+      
+      <div class="product-row" style="display: flex; gap: 10px; margin-bottom: 10px;">
+        <div style="flex: 2;">
+          <%= select_tag "items[][product_id]", 
+              options_from_collection_for_select(Product.all, :product_id, :product_id), 
+              prompt: "Select Product ID", required: true, 
+              style: "width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;" %>
+        </div>
+        <div style="flex: 1;">
+          <input type="number" name="items[][quantity]" placeholder="Qty" required min="1" 
+                 style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+        </div>
+      </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+    <h3 style="font-size: 1.1em; color: #444;">Denominations Provided</h3>
+    <div style="margin-bottom: 20px;">
+      <% [500, 50, 20, 10, 5, 2, 1].each do |denom| %>
+        <div style="display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f1f1;">
+          <label style="width: 150px; font-weight: bold;"> <%= denom %> :</label>
+          <input type="number" name="customer_denoms[<%= denom %>]" 
+                 class="denom-input" 
+                 data-value="<%= denom %>" 
+                 value="0" min="0" 
+                 style="width: 80px; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+          <span style="margin-left: 15px; color: #888; font-size: 0.9em;">count</span>
+        </div>
+      <% end %>
+    </div>
+
+    <div style="margin-top: 20px; background: #e9ecef; padding: 15px; border-radius: 4px; font-weight: bold; font-size: 1.2em; border: 1px solid #ddd; color: #28a745;">
+      Cash paid by customer : <span id="total-received-display">0.00</span>
+      <%= f.hidden_field :paid_amount, id: "hidden_paid_amount", value: "0" %>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <%= f.submit "Generate Bill", 
+          style: "width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 1.2em; font-weight: bold; cursor: pointer;" %>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  // Function to add new product rows
+  document.getElementById('add-new-btn').addEventListener('click', () => {
+    const section = document.getElementById('bill-section');
+    const firstRow = document.querySelector('.product-row');
+    const newRow = firstRow.cloneNode(true);
+    
+    // Reset values in the new row
+    newRow.querySelector('input').value = '';
+    newRow.querySelector('select').selectedIndex = 0;
+    
+    section.appendChild(newRow);
+  });
+
+  // Function to calculate denominations and show total without dollar symbol
+  const denomInputs = document.querySelectorAll('.denom-input');
+  const display = document.getElementById('total-received-display');
+  const hiddenInput = document.getElementById('hidden_paid_amount');
+
+  denomInputs.forEach(input => {
+    input.addEventListener('input', () => {
+      let total = 0;
+      denomInputs.forEach(i => {
+        total += (parseInt(i.value) || 0) * parseInt(i.dataset.value);
+      });
+      // display the number only
+      display.innerText = total.toFixed(2);
+      hiddenInput.value = total;
+    });
+  });
+</script>
